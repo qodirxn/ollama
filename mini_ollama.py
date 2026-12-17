@@ -4,7 +4,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
-MODEL = "qwen2.5:1.3b"
+MODEL = "qwen2.5:3b"
 API_URL = "http://localhost:11434/api/chat"
 
 SYSTEM_MESSAGE = {
@@ -24,6 +24,7 @@ def ask_ollama(messages):
         "model": MODEL,
         "messages": messages,
         "stream": False,
+        "options": {"temperature": 0.3},
     }).encode("utf-8")
 
     request = Request(
